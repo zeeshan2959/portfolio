@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4f46e5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .delay-100 { animation-delay: 100ms; }
+  .delay-250 { animation-delay: 250ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-550 { animation-delay: 550ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-850 { animation-delay: 850ms; }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover-light {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-hover-light:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(99, 102, 241, 0.2);
+  }
+  .dark .card-hover-light:hover {
+    box-shadow: 0 20px 40px -12px rgba(99, 102, 241, 0.25);
+  }
+
+  .nav-link-active-light {
+    color: #6366f1 !important;
+    background-color: rgba(99, 102, 241, 0.1);
+  }
+
+  .dark .nav-link-active-dark {
+    color: #818cf8 !important;
+    background-color: rgba(99, 102, 241, 0.2);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
