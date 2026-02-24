@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useAnimatedCounter } from "../hooks/useScrollReveal";
 import { portfolioData } from "../data/portfolio";
 
@@ -17,7 +18,8 @@ function StatCard({ value, suffix, label }) {
 }
 
 export default function Hero() {
-  const { name, title, profile, stats } = portfolioData;
+  const { name, title, profile, stats, profileImage } = portfolioData;
+  const [imageError, setImageError] = useState(false);
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -109,15 +111,24 @@ export default function Hero() {
           <div className="hidden lg:flex flex-col items-center gap-6 opacity-0 animate-fadeUp delay-400">
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-primary/10 blur-2xl scale-110" />
-              <div className="relative w-72 h-72 rounded-full border-2 border-primary/20 dark:border-primary/30 bg-white dark:bg-slate-800 shadow-card dark:shadow-card-dark flex items-center justify-center overflow-hidden">
-                <div className="text-center z-10">
-                  <div className="text-6xl font-bold text-gradient-primary leading-none">
-                    MZ
+              <div className="relative w-72 h-72 rounded-full border-2 border-primary/20 dark:border-primary/30 shadow-card dark:shadow-card-dark flex items-center justify-center overflow-hidden">
+                {profileImage && !imageError ? (
+                  <img
+                    src={profileImage}
+                    alt={name}
+                    className="w-full h-full object-cover object-top"
+                    onError={() => setImageError(true)}
+                  />
+                ) : (
+                  <div className="text-center z-10">
+                    <div className="text-6xl font-bold text-gradient-primary leading-none">
+                      MZ
+                    </div>
+                    <div className="text-xs text-primary/60 dark:text-primary/80 mt-2 tracking-widest uppercase font-semibold">
+                      React.js
+                    </div>
                   </div>
-                  <div className="text-xs text-primary/60 dark:text-primary/80 mt-2 tracking-widest uppercase font-semibold">
-                    React.js
-                  </div>
-                </div>
+                )}
               </div>
             </div>
 

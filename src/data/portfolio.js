@@ -1,6 +1,7 @@
 export const portfolioData = {
   name: "Muhammad Zeeshan",
   title: "Software Engineer",
+  profileImage: `${process.env.PUBLIC_URL || ""}/images/profile.png`,
   email: "mzeeshan02959@gmail.com",
   phone: "+92 308 4902959",
   location: "Karim Market, Lahore, Pakistan",
@@ -12,7 +13,7 @@ export const portfolioData = {
   stats: [
     { value: 4, suffix: "+", label: "Years Experience" },
     { value: 4, suffix: "", label: "Companies" },
-    { value: 6, suffix: "+", label: "Projects" },
+    { value: 20, suffix: "+", label: "Projects" },
   ],
 
   skillCategories: [
